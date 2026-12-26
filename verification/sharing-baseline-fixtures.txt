@@ -1,0 +1,1 @@
+PASS offset fixture (rho=1), parity fixture (rho=2), one-reduction exclusion and rule controls

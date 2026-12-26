@@ -1,0 +1,18 @@
+Local working directory: <local-export-directory>
+Build completed successfully (9063 jobs).
+⚠ [9047/9048] Replayed Challenge
+warning: Challenge.lean:211:8: declaration uses `sorry`
+warning: Challenge.lean:223:8: declaration uses `sorry`
+warning: Challenge.lean:236:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+ab6ec32506736e914158c94111f2d2215eed384ef8e084c2aae840b265a193b8  <local-export-directory>/challenge.ndjson
+599c4afbd2f8592a6b6f99e2c03900d94aa9cfacdeaa4d503f62209b24ffe00b  <local-export-directory>/solution.ndjson
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running con-ron kernel on solution
+con-ron: accepted 20348 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

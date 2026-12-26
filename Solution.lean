@@ -1,3 +1,3 @@
 module
 
-public import TreeQRes.Exact
+public import TreeQRes

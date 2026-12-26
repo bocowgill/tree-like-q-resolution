@@ -20,7 +20,10 @@ config = json.loads(Path(source).read_text())
 assert set(config) == {"challenge_module", "solution_module", "theorem_names", "permitted_axioms"}
 assert config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
 assert set(config["permitted_axioms"]) == {"propext", "Classical.choice", "Quot.sound"}
-assert config["theorem_names"] == ["TreeQRes.exact_tree_reductions"]
+assert config["theorem_names"] == [
+    "TreeQRes.exact_tree_reductions", "TreeQRes.dag_reduction_sequence_bound",
+    "TreeQRes.SixBit.six_bit_sharing",
+]
 config["external_kernels"] = {
     "nanoda": [str(Path(prefix, "bin", "nanoda_bin"))],
     "con-ron": [str(Path(prefix, "bin", "con-ron"))],

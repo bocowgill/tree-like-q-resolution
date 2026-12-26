@@ -30,9 +30,12 @@ assert metadata["project"]["description"]
 assert metadata["project"]["license"] == "Apache-2.0"
 assert "Apache License" in (ROOT / "LICENSE").read_text()
 assert metadata["status"]["sorry_count"] == metadata["status"]["sorry_in_definitions"] == 0
+original = [entry for entry in metadata["sources"] if entry["type"] == "original-proof"]
+assert original and all(entry["relationship"] == "other" for entry in original)
+assert all(entry["relationship"] in {"background", "other"} for entry in metadata["sources"])
 results = metadata["status"]["main_results"]
 assert [r["declaration"] for r in results] == config["theorem_names"]
-axiom_report = (ROOT / "verification/axioms.txt").read_text()
+axiom_report = (ROOT / "verification/sharing-axioms.txt").read_text()
 for result in results:
     name = result["declaration"]
     assert result["comparator_config"] == "comparator.json"

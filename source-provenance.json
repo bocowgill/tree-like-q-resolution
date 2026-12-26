@@ -35,5 +35,12 @@
     ],
     "license": "Apache-2.0"
   },
-  "dependency": "W004 ordinary rules and W005 affine theory inform prospective PR10/PR11; no frozen chess-root dependency."
+  "dependency": "W004 ordinary rules and W005 affine theory inform prospective PR10/PR11; no frozen chess-root dependency.",
+  "sharing_extension": {
+    "public_baseline": "https://github.com/bocowgill/tree-like-q-resolution/tree/9f3d96b68cc1d5b784063e8bba7acee91de2b874",
+    "dag_argument": "sources/tree-count.md, inequality (T1)",
+    "six_bit_paper_route": "W005 continuations on interleaving and exact fixed-matrix reduction counts",
+    "certificate_source": "scripts/make-six-bit.py",
+    "certificate_verification": "TreeQRes/DAGCheck.lean and TreeQRes/SixBit.lean"
+  }
 }

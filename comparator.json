@@ -1,6 +1,14 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["TreeQRes.exact_tree_reductions"],
-  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  "theorem_names": [
+    "TreeQRes.exact_tree_reductions",
+    "TreeQRes.dag_reduction_sequence_bound",
+    "TreeQRes.SixBit.six_bit_sharing"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }

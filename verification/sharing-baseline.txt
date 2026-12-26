@@ -1,0 +1,17 @@
+Baseline: 9f3d96b68cc1d5b784063e8bba7acee91de2b874
+PASS 33 baseline files preserved byte-for-byte.
+PASS original Lean theorem modules, archived paper sources, independent review, and all baseline verification evidence preserved.
+Updated baseline files:
+Challenge.lean
+README.md
+SUBMIT.md
+Solution.lean
+TreeQRes.lean
+comparator.json
+formalization.yaml
+scripts/Audit.lean
+scripts/check-metadata.py
+scripts/check-package.py
+scripts/make-challenge.py
+scripts/verify-comparator.sh
+source-provenance.json

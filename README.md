@@ -1,43 +1,27 @@
-# The exact universal-reduction count in tree-like Q-resolution
+# Universal-reduction counts and proof sharing in ordinary Q-resolution
 
 **Bo Cowgill**
 
-Let a fixed quantified CNF have one universal variable `z`. Its
-early variables present affine features of a point in a finite
-binary vector space. For each consistent early assignment, the
-matrix can be satisfied by the late variables exactly when `z`
-disagrees with a specified nonconstant affine target. If `rho` is
-the fewest available early coordinates whose linear parts XOR to
-the target's linear part, the minimum number of universal-reduction
-occurrences in a tree-like ordinary Q-resolution refutation is
-**2^(rho−1) + 1**.
+Fix a quantified CNF with one universal variable and an exact affine satisfying projection. Let $\rho$ be the minimum number of available early coordinate forms whose linear parts sum to the nonzero target normal.
 
-The upper bound derives every clause from the same fixed matrix.
-The lower bound counts occurrences, so a proof that uses a derivation
-twice pays twice. This is a reduction count. The number of
-propositional resolution steps, total encoded size and verification
-cost are different quantities.
+- The minimum number of universal reductions in a tree-like ordinary Q-resolution refutation is $2^{\rho-1}+1$.
+- Any ordinary refutation DAG has at least $2^{\rho-1}+1$ distinct backward reduction sequences after contracting purely propositional routes.
+- On the original six-bit QParity matrix, a tree requires at least 33 reductions and attains 33. A checked DAG on the same matrix uses 25. The 25 is an attained count.
 
-[Formal statement](Challenge.lean) · [Proof and conventions](research-note.md)
-· [Independent paper review](verification/independent-proof-review.md)
-· [Novelty audit](novelty-audit.md) · [Verification](verification/REPORT.md)
+[Formal statements](Challenge.lean) · [Tree proof conventions](research-note.md) · [DAG and six-bit construction](SHARING.md) · [Novelty check](sharing-novelty.md) · [Verification](verification/SHARING-REPORT.md)
 
-Bo Cowgill reviewed the result and is its responsible author and
-maintainer. Codex was used to formalize the result in Lean.
+Bo Cowgill reviewed the original tree-count theorem and the proof-sharing extension and is their responsible author and maintainer. Codex was used for the Lean formalization and local verification.
 
 ## Verify locally
 
 ~~~sh
 lake --wfail build
 python3 -B scripts/make-challenge.py --check
+python3 -B scripts/make-six-bit.py --check
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false scripts/Audit.lean
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false scripts/Fixtures.lean
-bash scripts/verify-comparator.sh
+lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false scripts/SharingFixtures.lean
+bash scripts/verify-comparator.sh --local-exports
 ~~~
 
-The root Challenge contains only library imports, definitions and the
-statement. The intentional proof hole in Challenge is used by
-Comparator to compare the statement with the proved declaration in
-Solution. On macOS the local three-kernel comparison runs with trusted
-local exports. See the [verification report](verification/REPORT.md)
-for the exact invocation.
+The Challenge imports Mathlib and gives the exact statements. Comparator matches them to the Solution proofs. On macOS the local replay uses trusted local exports.

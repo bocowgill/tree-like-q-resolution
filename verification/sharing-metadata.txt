@@ -1,0 +1,5 @@
+PASS arxiv taxonomy codes: cs.CC, cs.LO, math.LO
+PASS metadata against schema v0.4
+Schema SHA-256: 25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce
+PASS all target records, source paths and exact axiom metadata
+Review status: author-reviewed

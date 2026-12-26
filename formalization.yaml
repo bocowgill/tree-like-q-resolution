@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: v0.4
 project:
-  name: The exact universal-reduction count in tree-like Q-resolution
+  name: Universal-reduction counts and proof sharing in ordinary Q-resolution
   description: >-
     For a fixed ordinary Q-resolution encoding with a single universal
     variable and an exact affine satisfying projection, the minimum number
@@ -9,7 +9,11 @@ project:
     Here rho is the length of a shortest XOR representation of the target's
     nonzero linear part using the actual available early coordinate forms.
     The proof gives a counting lower bound and constructs a matching
-    refutation of the fixed matrix.
+    refutation of the fixed matrix. The same lower bound applies to the
+    number of distinct backward sequences of reduction line identities in
+    an ordinary Q-resolution DAG, with propositional routes contracted.
+    On the original six-bit QParity matrix the tree minimum is 33
+    reductions and an explicit DAG refutation uses 25.
   authors: [Bo Cowgill]
   responsible_maintainers: [Bo Cowgill]
   license: Apache-2.0
@@ -22,9 +26,9 @@ sources:
   - title: Exact reduction count when dependencies cannot be reused
     authors: [Bo Cowgill]
     type: original-proof
-    relationship: formalizes
-    location: sources/tree-count.md, Theorem (T), with hashes in verification/paper-inputs.sha256
-    note: Historical paper proof and independently reviewed source for the exact tree occurrence theorem.
+    relationship: other
+    location: sources/tree-count.md, Theorem (T) and inequality (T1), with hashes in verification/paper-inputs.sha256
+    note: Historical paper proof for the exact tree occurrence theorem and the weighted DAG sequence lower bound.
   - title: A game characterisation of tree-like Q-Resolution size
     authors: [Olaf Beyersdorff, Leroy Chew, Karteek Sreenivasaiah]
     id: https://eprints.whiterose.ac.uk/id/eprint/108954/
@@ -46,6 +50,20 @@ sources:
     relationship: background
     location: Lemma 6, Proposition 4 and Theorem 4
     note: Tree-like total-size lower bound for QParity in a different calculus.
+  - title: Proof Complexity of Resolution-based QBF Calculi
+    authors: [Olaf Beyersdorff, Leroy Chew, Mikoláš Janota]
+    id: https://doi.org/10.4230/LIPIcs.STACS.2015.76
+    type: paper
+    relationship: background
+    location: Figure 2 and Section 4, QParity definition
+    note: Ordinary Q-resolution rules and the original six-bit witness matrix.
+  - title: Hardness Characterisations and Size-Width Lower Bounds for QBF Resolution
+    authors: [Olaf Beyersdorff, Joshua Blinkhorn, Meena Mahajan]
+    id: https://doi.org/10.1145/3373718.3394793
+    type: paper
+    relationship: background
+    location: Section 4.2, Definition 4.8 and Lemma 4.9
+    note: Sequential entailment reconstruction from decision lists.
 related_formalizations:
   - id: https://github.com/bocowgill/affine-decision-lists-superpolynomial/tree/599e0351f51eb3f8ccc76b0f2de0e702f31e654e
     relationship: adapts
@@ -58,15 +76,28 @@ status:
     The exact minimum is for universal-reduction occurrences in finite
     tree-like proofs, with a fixed matrix, a single universal variable,
     nonzero affine target normal and the stated satisfying projection.
-    Tree occurrence counts, total proof length and DAG reuse are separate
-    measures. The paper's weighted DAG history inequality is outside the
-    compared theorem.
+    The DAG theorem counts nonempty histories of reduction line identities.
+    The six-bit comparison uses the same unaugmented QParity matrix on both
+    sides. It supplies a checked DAG witness with 25 reductions and an exact
+    tree minimum of 33 reductions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
     - declaration: TreeQRes.exact_tree_reductions
       file: TreeQRes/Exact.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: TreeQRes.dag_reduction_sequence_bound
+      file: TreeQRes/DAGCounting.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: TreeQRes.SixBit.six_bit_sharing
+      file: TreeQRes/SixBit.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator.json
@@ -88,9 +119,8 @@ review:
   status: author-reviewed
   reviewers: [Bo Cowgill, OpenAI Codex]
   notes: >-
-    Bo Cowgill confirmed his review of this result and his responsibility
-    as its author and maintainer.
-    A fresh-context paper reviewer approved both directions of the
-    pinned theorem. Local Comparator checked statement alignment and
-    replayed the proof using Lean, con-ron and NanoDa. Scope and the
-    local execution method are recorded in verification/REPORT.md.
+    Bo Cowgill confirmed that he reviewed the original tree theorem and the
+    proof-sharing extension and is the responsible author and maintainer.
+    The pinned fresh-context paper review also discusses the DAG inequality.
+    Local technical review and mechanical verification of the extension
+    are recorded in verification/SHARING-REPORT.md.
