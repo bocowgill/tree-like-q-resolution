@@ -1,0 +1,6 @@
+The exact universal-reduction count in tree-like Q-resolution
+Copyright 2026 Bo Cowgill
+
+TreeQRes/Affine.lean adapts four linear-algebra helpers from the
+Apache-2.0 affine-decision-lists-superpolynomial development.
+See source-provenance.json for the exact source and scope.

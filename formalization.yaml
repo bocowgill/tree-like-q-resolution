@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: The exact universal-reduction count in tree-like Q-resolution
+  description: >-
+    For a fixed ordinary Q-resolution encoding with a single universal
+    variable and an exact affine satisfying projection, the minimum number
+    of universal reductions in a tree-like refutation is 2^(rho-1)+1.
+    Here rho is the length of a shortest XOR representation of the target's
+    nonzero linear part using the actual available early coordinate forms.
+    The proof gives a counting lower bound and constructs a matching
+    refutation of the fixed matrix.
+  authors: [Bo Cowgill]
+  responsible_maintainers: [Bo Cowgill]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [cs.CC, cs.LO, math.LO]
+  msc2020: ['03F20', '68Q17', '68Q25']
+sources:
+  - title: Exact reduction count when dependencies cannot be reused
+    authors: [Bo Cowgill]
+    type: original-proof
+    relationship: formalizes
+    location: sources/tree-count.md, Theorem (T), with hashes in verification/paper-inputs.sha256
+    note: Historical paper proof and independently reviewed source for the exact tree occurrence theorem.
+  - title: A game characterisation of tree-like Q-Resolution size
+    authors: [Olaf Beyersdorff, Leroy Chew, Karteek Sreenivasaiah]
+    id: https://eprints.whiterose.ac.uk/id/eprint/108954/
+    type: paper
+    relationship: background
+    location: Sections 2, 3 and 6
+    note: Tree-like proof size and QParity hardness in ordinary Q-resolution.
+  - title: Extension Variables in QBF Resolution
+    authors: [Olaf Beyersdorff, Leroy Chew, Mikoláš Janota]
+    id: https://cdn.aaai.org/ocs/ws/ws0197/12612-57446-1-PB.pdf
+    type: paper
+    relationship: background
+    location: Section 2, Figure 2 and Section 4
+    note: Rule convention, extension placement and QParity encoding.
+  - title: Proof Complexity of Fragments of Long-Distance Q-Resolution
+    authors: [Tomáš Peitl, Friedrich Slivovsky, Stefan Szeider]
+    id: https://ac.tuwien.ac.at/files/tr/ac-tr-19-004.pdf
+    type: paper
+    relationship: background
+    location: Lemma 6, Proposition 4 and Theorem 4
+    note: Tree-like total-size lower bound for QParity in a different calculus.
+related_formalizations:
+  - id: https://github.com/bocowgill/affine-decision-lists-superpolynomial/tree/599e0351f51eb3f8ccc76b0f2de0e702f31e654e
+    relationship: adapts
+    note: Adapts four finite affine linear algebra helpers. The decision-list theorem is not a proof dependency.
+  - id: https://github.com/bocowgill/qparity-gate-depth/tree/8605c8650643aa912591e5c397ff38abc3606595
+    relationship: other
+    note: A related proof-compression result and ordinary rule comparison. No Lean import or theorem dependency.
+status:
+  scope: >-
+    The exact minimum is for universal-reduction occurrences in finite
+    tree-like proofs, with a fixed matrix, a single universal variable,
+    nonzero affine target normal and the stated satisfying projection.
+    Tree occurrence counts, total proof length and DAG reuse are separate
+    measures. The paper's weighted DAG history inequality is outside the
+    compared theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: TreeQRes.exact_tree_reductions
+      file: TreeQRes/Exact.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Codex performed Lean formalization, primary-source comparison and local verification.
+  notes: An independent fresh-context Codex reviewer assessed the pinned paper proof before implementation.
+fidelity:
+  divergences: >-
+    The exact affine satisfying projection is an explicit biconditional.
+    A clause is a finite set of signed literals. The lower proof uses
+    cardinalities on finite slices in place of the paper's random walk.
+    The upper proof derives a subclause by a protected-variable case split
+    and then proves that every target literal must occur.
+review:
+  status: author-reviewed
+  reviewers: [Bo Cowgill, OpenAI Codex]
+  notes: >-
+    Bo Cowgill confirmed his review of this result and his responsibility
+    as its author and maintainer.
+    A fresh-context paper reviewer approved both directions of the
+    pinned theorem. Local Comparator checked statement alignment and
+    replayed the proof using Lean, con-ron and NanoDa. Scope and the
+    local execution method are recorded in verification/REPORT.md.

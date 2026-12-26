@@ -1,0 +1,39 @@
+{
+  "origin_repository": "https://github.com/bocowgill-collaborations/chess-perfect-play",
+  "paper_scope": "Local W005 continuation on exact fixed-matrix tree occurrence count. Paper inputs below are pinned workspace files.",
+  "paper_sources": [
+    {
+      "original": "workstreams/W005-theoretical-compression/continuation-affine-exponential/tree-count.md",
+      "archived": "sources/tree-count.md",
+      "sha256": "7b5ffdbc11bb15faf160d731884ad0eb7019e609408d1699012009d204765c0d"
+    },
+    {
+      "original": "workstreams/W005-theoretical-compression/continuation-affine-exponential/transfer.md",
+      "archived": "sources/transfer.md",
+      "sha256": "cdfa52c4193f68ba6709ed9600ecdf69bd2cf0603cf08719863271ea42c1f3e2"
+    },
+    {
+      "original": "workstreams/W005-theoretical-compression/proofs/reduction-count-characterization.md",
+      "archived": "sources/reduction-count-characterization.md",
+      "sha256": "773039bc8018ea617f62e61bbc7a111b33fdd020e37456a595bd8cca6fabc440"
+    }
+  ],
+  "paper_review": {
+    "path": "verification/independent-proof-review.md",
+    "sha256": "1c94a6dc1d471f1f7665c3dca1e8dd4332d714d27b61a5d42ce760bcb8a611eb",
+    "scope": "Theorem T. Paper stage, no project acceptance."
+  },
+  "reused_source": {
+    "source": "https://github.com/bocowgill/affine-decision-lists-superpolynomial/blob/599e0351f51eb3f8ccc76b0f2de0e702f31e654e/AffineSuperpolynomial/Geometry.lean",
+    "sha256": "3a709603b4ebc39ba8dbc61a1984ba6b0f625ee0ca733d7b8f0280e583d1aad9",
+    "destination": "TreeQRes/Affine.lean",
+    "declarations": [
+      "card_binary",
+      "eval_independent_surj",
+      "sum_filter_binary",
+      "ker_word"
+    ],
+    "license": "Apache-2.0"
+  },
+  "dependency": "W004 ordinary rules and W005 affine theory inform prospective PR10/PR11; no frozen chess-root dependency."
+}
